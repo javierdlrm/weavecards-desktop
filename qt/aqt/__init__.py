@@ -334,7 +334,7 @@ class AnkiApp(QApplication):
 
     KEY = (
         os.environ.get("ANKI_SINGLE_INSTANCE_KEY")
-        or f"anki{checksum(getpass.getuser())}"
+        or f"weavecards{checksum(getpass.getuser())}"  # WeaveCards: run alongside Anki
     )
     TMOUT = 30000
 
@@ -706,8 +706,9 @@ def _run(argv: list[str] | None = None, exec: bool = True) -> AnkiApp | None:
         os.environ["QT_QPA_PLATFORM"] = "windows:altgr"
 
     # create the app
-    QCoreApplication.setApplicationName("Anki")
-    QGuiApplication.setDesktopFileName("anki")
+    # WeaveCards: app name
+    QCoreApplication.setApplicationName("WeaveCards")
+    QGuiApplication.setDesktopFileName("weavecards")
     app = AnkiApp(argv)
     if app.secondInstance():
         # we've signaled the primary instance, so we should close
