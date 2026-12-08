@@ -6,6 +6,7 @@ mod extract;
 mod gather;
 mod python;
 mod typescript;
+mod weavecards; // WeaveCards: app name in translated strings
 mod write_strings;
 
 use std::path::PathBuf;

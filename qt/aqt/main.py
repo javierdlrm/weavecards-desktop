@@ -487,7 +487,9 @@ class AnkiQt(QMainWindow):
             self.progress.finish()
             problems = future.result()
             if not problems:
-                showInfo("Profiles can now be opened with an older version of Anki.")
+                showInfo(
+                    "Profiles can now be opened with an older version of WeaveCards."
+                )  # WeaveCards: app name
             else:
                 showWarning(
                     "The following profiles could not be downgraded: {}".format(
@@ -651,7 +653,7 @@ class AnkiQt(QMainWindow):
         except Exception as e:
             if "FileTooNew" in str(e):
                 showWarning(
-                    "This profile requires a newer version of Anki to open. Did you forget to use the Downgrade button prior to switching Anki versions?"
+                    "This profile requires a newer version of WeaveCards to open. Did you forget to use the Downgrade button prior to switching versions?"  # WeaveCards: app name
                 )
             else:
                 showWarning(

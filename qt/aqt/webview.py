@@ -152,7 +152,9 @@ def _js_dialog(
 ) -> QMessageBox:
     from aqt import mw
 
-    mb = QMessageBox(icon, "Anki", text, buttons, mw.app.activeWindow() or mw)
+    mb = QMessageBox(
+        icon, "WeaveCards", text, buttons, mw.app.activeWindow() or mw
+    )  # WeaveCards: app name
     mb.setTextFormat(Qt.TextFormat.PlainText)
     return mb
 

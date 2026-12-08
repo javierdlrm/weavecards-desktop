@@ -65,7 +65,9 @@ def show(mw: aqt.AnkiQt) -> QDialog:
 
     # WebView contents
     ######################################################################
-    abouttext = "<center><img src='/_anki/imgs/anki-logo-thin.png'></center>"
+    # WeaveCards: own heading instead of the Anki logo, and credit Anki before its description
+    abouttext = "<center><h1>WeaveCards</h1></center>"
+    abouttext += f"<p>{tr.weavecards_about_based_on_anki()}"
     lede = tr.about_anki_is_a_friendly_intelligent_spaced().replace("Anki", "Anki®")
     abouttext += f"<p>{lede}"
     abouttext += f"<p>{tr.about_anki_is_licensed_under_the_agpl3()}"

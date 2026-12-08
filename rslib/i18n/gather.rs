@@ -51,7 +51,8 @@ fn add_folder(map: &mut TranslationsByLang, folder: &Path, repo: &str, lang: &st
             continue;
         }
         let module = fname.trim_end_matches(".ftl").replace('-', "_");
-        let text = fs::read_to_string(entry.path()).unwrap();
+        // WeaveCards: app name in translated strings
+        let text = crate::weavecards::rebrand(&fs::read_to_string(entry.path()).unwrap());
         assert!(
             text.ends_with('\n'),
             "file was missing final newline: {entry:?}"
