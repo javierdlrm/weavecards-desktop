@@ -12,7 +12,7 @@ $overrides: (
             subtle: ("WeaveCards: color.text-muted", (light: #5C5448, dark: #BBB1A1,)),
             disabled: ("WeaveCards: color.text-disabled", (light: #9A9083, dark: #756D61,)),
             faint: ("WeaveCards: color.text-muted", (light: #5C5448, dark: #BBB1A1,)),
-            link: ("WeaveCards: color.accent", (light: #2D4C70, dark: #A9C2E0,)),
+            link: ("WeaveCards: color.accent", (light: #7A5216, dark: #D8B57E,)),
         ),
         canvas: (
             default: ("WeaveCards: color.page", (light: #F3EEE4, dark: #191714,)),
@@ -26,25 +26,25 @@ $overrides: (
             default: ("WeaveCards: color.border", (light: #E0D7C6, dark: #3A352E,)),
             subtle: ("WeaveCards: color.border", (light: #E0D7C6, dark: #3A352E,)),
             strong: ("WeaveCards: color.border-strong", (light: #857A69, dark: #857B6C,)),
-            focus: ("WeaveCards: color.focus", (light: #2A5A96, dark: #B8CFEA,)),
+            focus: ("WeaveCards: color.focus", (light: #6E4810, dark: #E6C893,)),
         ),
         button: (
-            bg: ("WeaveCards: color.surface-muted", (light: #ECE5D8, dark: #2C2823,)),
+            bg: ("WeaveCards: color.surface", (light: #FBF8F2, dark: #221F1B,)),
             gradient: (
-                start: ("WeaveCards: color.surface-muted", (light: #ECE5D8, dark: #2C2823,)),
-                end: ("WeaveCards: color.surface-muted", (light: #ECE5D8, dark: #2C2823,)),
+                start: ("WeaveCards: color.surface", (light: #FBF8F2, dark: #221F1B,)),
+                end: ("WeaveCards: color.surface", (light: #FBF8F2, dark: #221F1B,)),
             ),
             hover: (
-                border: ("WeaveCards: color.border-strong", (light: #857A69, dark: #857B6C,)),
+                border: ("WeaveCards: color.accent", (light: #7A5216, dark: #D8B57E,)),
             ),
             disabled: ("WeaveCards: color.surface", (light: #FBF8F2, dark: #221F1B,)),
             primary: (
-                bg: ("WeaveCards: color.accent-fill", (light: #2D4C70, dark: #4D6F98,)),
+                bg: ("WeaveCards: color.accent-fill", (light: #1E1A15, dark: #8C6428,)),
                 gradient: (
-                    start: ("WeaveCards: color.accent-fill", (light: #2D4C70, dark: #4D6F98,)),
-                    end: ("WeaveCards: color.accent-fill", (light: #2D4C70, dark: #4D6F98,)),
+                    start: ("WeaveCards: color.accent-fill", (light: #1E1A15, dark: #8C6428,)),
+                    end: ("WeaveCards: color.accent-fill", (light: #1E1A15, dark: #8C6428,)),
                 ),
-                disabled: ("WeaveCards: 50% color.accent-fill + color.surface", (light: #94A2B1, dark: #38475A,)),
+                disabled: ("WeaveCards: 50% color.accent-fill + color.surface", (light: #8C8984, dark: #574222,)),
             ),
         ),
         scrollbar: (
@@ -56,10 +56,10 @@ $overrides: (
         ),
         shadow: (
             default: ("WeaveCards: color.border", (light: #E0D7C6, dark: #3A352E,)),
-            focus: ("WeaveCards: color.focus", (light: #2A5A96, dark: #B8CFEA,)),
+            focus: ("WeaveCards: color.focus", (light: #6E4810, dark: #E6C893,)),
         ),
         accent: (
-            card: ("WeaveCards: color.accent", (light: #2D4C70, dark: #A9C2E0,)),
+            card: ("WeaveCards: color.accent", (light: #7A5216, dark: #D8B57E,)),
             note: ("WeaveCards: color.review.good", (light: #2C6A3C, dark: #90D1A1,)),
             danger: ("WeaveCards: color.review.again", (light: #A3392F, dark: #F29C93,)),
         ),
@@ -69,17 +69,17 @@ $overrides: (
             review: ("WeaveCards: color.review.due", (light: #2C6A3C, dark: #90D1A1,)),
         ),
         highlight: (
-            bg: ("WeaveCards: color.accent-soft", (light: #E4E7EA, dark: #2B323B,)),
+            bg: ("WeaveCards: color.accent-soft", (light: #EDE2CC, dark: #352C1F,)),
             fg: ("WeaveCards: color.text", (light: #2A251F, dark: #EDE6D9,)),
         ),
         selected: (
-            bg: ("WeaveCards: color.accent-soft", (light: #E4E7EA, dark: #2B323B,)),
+            bg: ("WeaveCards: color.accent-soft", (light: #EDE2CC, dark: #352C1F,)),
             fg: ("WeaveCards: color.text", (light: #2A251F, dark: #EDE6D9,)),
         ),
     ),
     props: (
         border-radius: (
-            default: ("WeaveCards: radius.md", (default: 8px,)),
+            default: ("WeaveCards: radius.md", (default: 0px,)),
             medium: ("WeaveCards: radius.lg", (default: 12px,)),
             large: ("WeaveCards: radius.xl", (default: 16px,)),
         ),

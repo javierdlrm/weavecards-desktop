@@ -495,7 +495,11 @@ class BottomBar(Toolbar):
         self.web.set_bridge_command(link_handler, web_context)
         self.web.stdHtml(
             self._centerBody % buf,
-            css=["css/toolbar.css", "css/toolbar-bottom.css"],
+            css=[
+                "css/toolbar.css",
+                "css/toolbar-bottom.css",
+                "css/weavecards.css",  # WeaveCards: look
+            ],
             context=web_context,
         )
         self.web.adjustHeightToFit()

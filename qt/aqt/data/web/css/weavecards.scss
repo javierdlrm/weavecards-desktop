@@ -2,7 +2,7 @@
  * License: GNU AGPL, version 3 or later; http://www.gnu.org/licenses/agpl.html */
 
 // WeaveCards: the "paper and ink" look for the main window's pages (deck list, deck overview,
-// toolbars). Loaded after each page's own stylesheet; never on card pages, which belong to the user.
+// top and bottom toolbars). Loaded after each page's own stylesheet; never on card pages, which belong to the user.
 // Colors come through Anki's variables (themed by _weavecards-tokens.scss); the rest from the
 // shared tokens as --wc-* variables (_weavecards-vars.scss). See docs/design in the workspace.
 
@@ -138,6 +138,43 @@ body:has(#study) td:first-child {
 
 .descfont {
     font-size: var(--wc-font-size-secondary);
+}
+
+// Buttons: square, like print. Outlined in the golden-brown accent; the page's main action
+// (Study Now) is the one solid ink-black button (golden brown in dark).
+////////////////////////////////////////////////////////////////////////////////////////////////////
+
+button:not(.btn-close) {
+    color: var(--wc-color-accent);
+    background: transparent;
+    border: var(--wc-border-width-default) solid var(--wc-color-accent);
+    border-radius: var(--wc-radius-md);
+    box-shadow: none;
+
+    &:hover {
+        background: var(--wc-color-accent-soft);
+        border: var(--wc-border-width-default) solid var(--wc-color-accent);
+    }
+
+    .fancy & {
+        border-radius: var(--wc-radius-md);
+        box-shadow: none;
+
+        &:hover {
+            box-shadow: none;
+        }
+    }
+}
+
+button#study {
+    color: var(--wc-color-on-accent);
+    background: var(--wc-color-accent-fill);
+    border-color: var(--wc-color-accent-fill);
+
+    &:hover {
+        background: var(--wc-color-accent-fill);
+        border-color: var(--wc-color-focus);
+    }
 }
 
 // Top toolbar: flat on the page with a hairline, no floating glass pill

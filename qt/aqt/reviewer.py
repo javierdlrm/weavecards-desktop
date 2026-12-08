@@ -356,7 +356,11 @@ class Reviewer:
         # show answer / ease buttons
         self.bottom.web.stdHtml(
             self._bottomHTML(),
-            css=["css/toolbar-bottom.css", "css/reviewer-bottom.css"],
+            css=[
+                "css/toolbar-bottom.css",
+                "css/reviewer-bottom.css",
+                "css/weavecards.css",  # WeaveCards: look
+            ],
             js=["js/vendor/jquery.min.js", "js/reviewer-bottom.js"],
             context=ReviewerBottomBar(self),
         )
