@@ -200,7 +200,7 @@ class Overview:
         content.deck = html.escape(content.deck)
         self.web.stdHtml(
             self._body % content.__dict__,
-            css=["css/overview.css"],
+            css=["css/overview.css", "css/weavecards.css"],  # WeaveCards: look
             js=["js/vendor/jquery.min.js"],
             context=self,
         )

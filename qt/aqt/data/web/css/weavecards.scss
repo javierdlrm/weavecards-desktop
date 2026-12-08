@@ -1,0 +1,172 @@
+/* Copyright: Ankitects Pty Ltd and contributors
+ * License: GNU AGPL, version 3 or later; http://www.gnu.org/licenses/agpl.html */
+
+// WeaveCards: the "paper and ink" look for the main window's pages (deck list, deck overview,
+// toolbars). Loaded after each page's own stylesheet; never on card pages, which belong to the user.
+// Colors come through Anki's variables (themed by _weavecards-tokens.scss); the rest from the
+// shared tokens as --wc-* variables (_weavecards-vars.scss). See docs/design in the workspace.
+
+@use "../../../../../ts/lib/sass/weavecards-vars";
+
+// Literata (SIL Open Font License, imgs/weavecards-literata-OFL.txt) for titles and headings
+@font-face {
+    font-family: "Literata Variable";
+    font-style: normal;
+    font-display: swap;
+    font-weight: 200 900;
+    src: url("/_anki/imgs/weavecards-literata-latin.woff2") format("woff2-variations");
+    unicode-range:
+        U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+        U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+    font-family: "Literata Variable";
+    font-style: normal;
+    font-display: swap;
+    font-weight: 200 900;
+    src: url("/_anki/imgs/weavecards-literata-latin-ext.woff2") format("woff2-variations");
+    unicode-range:
+        U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+        U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F,
+        U+A720-A7FF;
+}
+
+// Titles and headings in the bookish serif
+h1,
+h2,
+h3 {
+    font-family: var(--wc-font-family-display);
+    font-weight: var(--wc-font-weight-semibold);
+    line-height: var(--wc-font-line-height-heading);
+}
+
+// Small uppercase labels, like a library catalog card
+@mixin caps {
+    font-size: var(--wc-font-size-metadata);
+    font-weight: var(--wc-font-weight-medium);
+    letter-spacing: var(--wc-font-letter-spacing-label);
+    text-transform: uppercase;
+    color: var(--wc-color-text-muted);
+}
+
+// Deck list: a printed table instead of a floating card. Strong rules above and below, a hairline
+// under the column labels, and quiet rows.
+////////////////////////////////////////////////////////////////////////////////////////////////////
+
+table:has(tr.deck) {
+    padding: 0;
+    border-collapse: separate;
+    border-spacing: 0;
+    border-top: var(--wc-border-width-default) solid var(--wc-color-border-strong);
+    border-bottom: var(--wc-border-width-default) solid var(--wc-color-border-strong);
+
+    .fancy & {
+        border-left: 0;
+        border-right: 0;
+        border-radius: 0;
+        box-shadow: none;
+        background: transparent;
+
+        &:hover {
+            box-shadow: none;
+        }
+    }
+
+    th {
+        @include caps;
+        padding: var(--wc-space-3) var(--wc-space-3) var(--wc-space-2);
+        border-bottom: var(--wc-border-width-default) solid var(--wc-color-border);
+    }
+
+    tr.top-level-drag-row td {
+        line-height: var(--wc-space-2);
+        font-size: 0;
+    }
+
+    tr.deck td {
+        padding: var(--wc-space-2) var(--wc-space-3);
+
+        .fancy & {
+            padding: var(--wc-space-2) var(--wc-space-3);
+        }
+    }
+
+    tr.deck td:not(.decktd) {
+        font-variant-numeric: tabular-nums;
+        font-weight: var(--wc-font-weight-medium);
+    }
+
+    .zero-count {
+        font-weight: var(--wc-font-weight-regular);
+    }
+
+    a.deck:hover {
+        text-decoration: none;
+    }
+
+    .collapse {
+        color: var(--wc-color-text-muted);
+    }
+
+    .current td,
+    tr:hover:not(.top-level-drag-row) td {
+        background: var(--wc-color-accent-soft);
+    }
+
+    .current a.deck {
+        font-weight: var(--wc-font-weight-semibold);
+    }
+}
+
+#studiedToday {
+    color: var(--wc-color-text-muted);
+    font-size: var(--wc-font-size-secondary);
+}
+
+// Deck overview
+////////////////////////////////////////////////////////////////////////////////////////////////////
+
+body:has(#study) h3 {
+    font-size: var(--wc-font-size-h2);
+    margin: var(--wc-space-4) 0 var(--wc-space-6);
+}
+
+body:has(#study) td:first-child {
+    color: var(--wc-color-text-muted);
+}
+
+.descfont {
+    font-size: var(--wc-font-size-secondary);
+}
+
+// Top toolbar: flat on the page with a hairline, no floating glass pill
+////////////////////////////////////////////////////////////////////////////////////////////////////
+
+body.fancy .toolbar,
+body.fancy:not(.flat) .toolbar {
+    background: transparent;
+    box-shadow: none;
+    backdrop-filter: none;
+
+    &:hover {
+        box-shadow: none;
+    }
+}
+
+body.fancy:not(.flat) .hitem {
+    background: transparent;
+    box-shadow: none;
+}
+
+.hitem {
+    font-weight: var(--wc-font-weight-medium);
+    color: var(--wc-color-text-muted);
+    border-radius: var(--wc-radius-md);
+
+    &:hover {
+        color: var(--wc-color-text);
+        text-decoration: none;
+        background: var(--wc-color-accent-soft);
+    }
+}

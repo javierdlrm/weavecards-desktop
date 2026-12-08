@@ -300,7 +300,7 @@ class Toolbar:
         )
         self.web.stdHtml(
             body,
-            css=["css/toolbar.css"],
+            css=["css/toolbar.css", "css/weavecards.css"],  # WeaveCards: look
             js=["js/vendor/jquery.min.js", "js/toolbar.js"],
             context=web_context,
         )
